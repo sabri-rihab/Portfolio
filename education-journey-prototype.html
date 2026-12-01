@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Education journey — pixel prototype</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 720px; margin: 2rem auto; padding: 0 1rem; color: #222; }
+  .frame { border-radius: 12px; overflow: hidden; border: 1px solid #ddd; line-height: 0; }
+  canvas { width: 100%; height: auto; image-rendering: pixelated; image-rendering: crisp-edges; display: block; }
+  .controls { display: flex; align-items: center; gap: 12px; margin-top: 12px; }
+  input[type=range] { flex: 1; }
+  p { color: #666; font-size: 14px; }
+</style>
+</head>
+<body>
+<!-- Prototype only: the slider stands in for page scroll. Sprites are drawn from pixel maps on a 160x96 canvas. -->
+<div class="frame"><canvas id="cv" width="160" height="96"></canvas></div>
+<div class="controls">
+  <button id="play">Play</button>
+  <input type="range" id="sl" min="0" max="1000" step="1" value="0" aria-label="Journey progress">
+</div>
+<p>Drag the slider to scrub, the way scrolling would drive it on the real site.</p>
+<script>
+const cv=document.getElementById('cv'),ctx=cv.getContext('2d'),sl=document.getElementById('sl'),pb=document.getElementById('play');
+let off=0;
+function R(x,y,w,h,c){ctx.fillStyle=c;ctx.fillRect(Math.round(x-off),Math.round(y),w,h);} // world coords
+function S(x,y,w,h,c){ctx.fillStyle=c;ctx.fillRect(Math.round(x),Math.round(y),w,h);}     // screen coords
+
+// 3x5 pixel font
+const F={O:"111101101101111",F:"111100110100100",P:"110101110100100",T:"111010010010010",Y:"101101010010010",U:"101101101101111",C:"111100100100111",D:"110101101101110",E:"111100110100111",L:"100100100100111",N:"110101101101101",X:"101101010101101",V:"101101101101010","?":"111001011000010",x:"000101010101000","0":"111101101101111","1":"010110010010111","2":"111001111100111","3":"111001111001111","4":"101101111001001","5":"111100111001111","6":"111100111101111","7":"111001010010010","8":"111101111101111","9":"111101111001111"};
+function T(str,x,y,c,screen){for(let i=0;i<str.length;i++){const g=F[str[i]];if(!g)continue;for(let k=0;k<15;k++)if(g[k]==='1'){const px=x+i*4+(k%3),py=y+Math.floor(k/3);screen?S(px,py,1,1,c):R(px,py,1,1,c);}}}
+
+// Character: 10x16. H hijab, S skin, E eye, G glasses, T top, W shirt, L logo, B bottoms, K shoes
+const BODY=["...HHHH...","..HHHHHH..",".HHHSSSSH.",".HHSSGEGH.",".HHSSSSSH.",".HHSSSSHH.","..HHHHHHH.",".HHHHHHHH.",".TTTWWTTT.",".TTTTTLTT.","STTTTTTTTS",".TTTTTTTT.","..BBBBBB.."];
+const LEGS=[["..BB..BB..","..BB..BB..",".KKK..KKK."],["..BBBBB...","...BB.BB..","...KK.KK.."],["..BBBBBB..",".BB....BB.","KK......KK"]];
+const PAL=[ // hijab colors are placeholders — confirm with Rihab
+ {H:"#d4537e",S:"#f1c7a0",E:"#2c2c2a",G:"#f1c7a0",T:"#1d9e75",W:"#1d9e75",L:"#1d9e75",B:"#2f5fa5",K:"#ffffff"}, // Lycée: casual
+ {H:"#534ab7",S:"#f1c7a0",E:"#2c2c2a",G:"#f1c7a0",T:"#ffffff",W:"#ffffff",L:"#185fa5",B:"#444441",K:"#2c2c2a"}, // OFPPT: white uniform + logo
+ {H:"#26215c",S:"#f1c7a0",E:"#2c2c2a",G:"#e0b84a",T:"#2b2b3a",W:"#ffffff",L:"#2b2b3a",B:"#2b2b3a",K:"#7a2a1a"}  // YouCode: blazer + gold glasses
+];
+const ST=[{cx:152},{cx:332},{cx:514}];
+const COINS=[40,52,64,76,196,208,220,232,264,276,376,388,400,430,442,454,560,572,584];
+const FLAG=["...........",".....G.....","...GGGGG...","....G.G....","...G...G...","...........","..........."];
+function gy(x){return x<640?80:x<688?80-6*(Math.floor((x-640)/8)+1):44;}
+function bricks(x,y,w,h){R(x,y,w,h,"#c84c0c");for(let j=0;j<h;j+=6){R(x,y+j,w,1,"#7a2a00");for(let i=((j/6)%2)*4;i<w;i+=8)R(x+i,y+j,1,6,"#7a2a00");}R(x,y,w,1,"#f0a070");}
+function board(x,txt){R(x+9,68,1,12,"#7a4a2a");R(x,60,19,9,"#e8c98a");R(x,60,19,1,"#fff1cf");T(txt,x+2,62,"#3a2a1a");}
+function sparkle(x,y,t){const s=Math.floor(t/90)%2;S(x,y-2-s,1,1,"#fff");S(x-2-s,y,1,1,"#fff");S(x+2+s,y,1,1,"#fff");S(x,y+2+s,1,1,"#fff");S(x,y,1,1,"#f5c242");}
+
+let lastX=0,lastMove=0,playing=false,start=0;const DUR=11000;
+function render(p,t){
+ const x=12+p*700;if(Math.abs(x-lastX)>0.05)lastMove=t;const moving=t-lastMove<140;lastX=x;
+ off=Math.max(0,Math.min(600,x-60));
+ S(0,0,160,96,"#5c94fc");
+ const co=off*0.3;[[20,18],[90,12],[170,22],[250,14],[330,20]].forEach(([cx,cy])=>{const sx=((cx-co)%400+400)%400-60;S(sx,cy,18,4,"#fff");S(sx+4,cy-3,10,3,"#fff");});
+ const ho=off*0.6;[[30,22],[140,30],[260,24],[380,28],[500,22]].forEach(([hx,r])=>{for(let dy=0;dy<r;dy++){const hw=Math.round(Math.sqrt(r*r-dy*dy));S(hx-ho-hw,80-dy,hw*2,1,dy>r-3?"#6fcf5a":"#3fa34d");}});
+ // Lycée 2022 + Moroccan flag
+ R(128,44,48,36,"#f1e3c6");R(126,42,52,3,"#b5651d");for(let i=0;i<8;i++)R(128+i*6,39,3,3,"#b5651d");
+ for(let i=0;i<24;i++)R(128+i*2,76+(i%2)*2,2,2,"#1d9e75");
+ [133,165].forEach(wx=>{R(wx,56,6,8,"#2d6a8a");R(wx+1,55,4,1,"#2d6a8a");});
+ R(147,66,10,14,"#3b6d11");R(148,64,8,2,"#3b6d11");R(149,63,6,1,"#3b6d11");
+ R(137,47,30,7,"#3b6d11");T("LYCEE",143,48,"#ffffff");
+ R(171,21,1,23,"#9a9a9a");R(170,20,3,1,"#f5c242");
+ for(let c=0;c<11;c++){const d=Math.round(Math.sin(t/220+c/2)*0.6);for(let r=0;r<7;r++)R(172+c,22+r+d,1,1,FLAG[r][c]==="G"?"#006233":"#c1272d");}
+ board(104,"2022");
+ // OFPPT 2024
+ R(306,40,52,40,"#eef2f6");R(304,38,56,3,"#185fa5");R(316,43,32,9,"#185fa5");T("OFPPT",322,45,"#ffffff");
+ R(316,52,11,1,"#3b9b3b");R(327,52,10,1,"#f28c28");R(337,52,11,1,"#e24b4a");
+ [310,318,340,348].forEach(wx=>{R(wx,56,6,5,"#85b7eb");R(wx,64,6,5,"#85b7eb");});
+ R(327,66,10,14,"#5f6b7a");R(328,67,3,13,"#b5d4f4");R(333,67,3,13,"#b5d4f4");
+ board(282,"2024");
+ // YouCode 2027
+ R(486,34,56,46,"#232a3d");R(484,32,60,3,"#378add");R(494,37,40,9,"#0f1424");T("YOUCODE",500,39,"#7fd4ff");
+ [490,498,522,530].forEach((wx,i)=>{R(wx,50,6,5,i===1?"#f5c242":"#7fd4ff");R(wx,58,6,5,i===2?"#f5c242":"#7fd4ff");});
+ R(509,66,10,14,"#378add");R(510,67,8,13,"#b5e0ff");
+ board(462,"2027");
+ // Next level: sign, stairs, LV ? star
+ R(618,64,1,16,"#7a4a2a");R(596,56,45,9,"#e8c98a");R(596,56,45,1,"#fff1cf");T("NEXT LEVEL",599,58,"#3a2a1a");
+ bricks(-10,80,780,16);for(let i=0;i<6;i++)bricks(640+8*i,80-6*(i+1),8,6*(i+1));bricks(688,44,80,36);
+ const sb=Math.floor(t/300)%2;R(718,26,1,7,"#f5c242");R(715,29,7,1,"#f5c242");R(716,27,5,5,sb?"#f5c242":"#fff3b0");
+ T("LV ?",709,16,"#ffffff");if(sb){sparkle(-off+724,24,t);sparkle(-off+712,34,t);}
+ // Coins
+ let coins=0;COINS.forEach(c=>{if(x+3>=c){coins++;return;}const w=[4,3,1,3][Math.floor(t/120+c)%4];R(c+(4-w)/2,66,w,6,"#f5c242");if(w>2)R(c+(4-w)/2+1,67,1,4,"#fff3b0");});
+ // Jumps + diplomas
+ let dip=0,jh=0,popping=false;ST.forEach(s=>{if(x>s.cx)dip++;const d=x-(s.cx-9);if(d>0&&d<18){const k=d/18;jh=Math.round(64*k*(1-k)*0.4*2.2);popping=true;}});
+ const stage=x<240?0:x<420?1:2;
+ const cxs=x-off-5,cys=gy(x)-16-jh;
+ const rows=BODY.concat(LEGS[jh>0?2:(moving&&Math.floor(t/110)%2)?1:0]);
+ for(let r=0;r<16;r++)for(let c=0;c<10;c++){const ch=rows[r][c];if(ch!==".")S(cxs+c,cys+r,1,1,PAL[stage][ch]);}
+ if(popping&&jh>2){S(cxs+1,cys-7,8,4,"#fff8e6");S(cxs+1,cys-7,1,4,"#d9b77a");S(cxs+8,cys-7,1,4,"#d9b77a");S(cxs+4,cys-7,2,4,"#c1272d");sparkle(cxs-2,cys-4,t);sparkle(cxs+12,cys-6,t);}
+ else if(dip>0){S(cxs+9,cys+9,3,2,"#fff8e6");S(cxs+10,cys+9,1,2,"#c1272d");}
+ if(Math.abs(x-240)<7||Math.abs(x-420)<7){sparkle(cxs-3,cys+4,t);sparkle(cxs+12,cys+2,t);sparkle(cxs+5,cys-4,t);}
+ // HUD
+ S(3,3,4,6,"#f5c242");S(4,4,1,4,"#fff3b0");T("x"+coins,9,4,"#000000",1);T("x"+coins,8,3,"#ffffff",1);
+ const lv=x>650?"LV ?":"LV "+(stage+1);T(lv,65,4,"#000000",1);T(lv,64,3,"#ffffff",1);
+ S(64,10,30,3,"#1a1a1a");S(64,10,Math.round(30*p),3,"#5bd14a");
+ for(let i=0;i<3;i++){const on=i<dip;S(128+i*10,3,8,5,on?"#fff8e6":"#00000055");if(on)S(131+i*10,3,2,5,"#c1272d");}
+}
+function loop(t){let p;if(playing){p=Math.min(1,(t-start)/DUR);sl.value=Math.round(p*1000);if(p>=1)playing=false;}else p=sl.value/1000;render(p,t);requestAnimationFrame(loop);}
+pb.onclick=()=>{if(sl.value>=1000)sl.value=0;start=performance.now()-(sl.value/1000)*DUR;playing=true;};
+sl.oninput=()=>{playing=false;};
+setTimeout(()=>{start=performance.now();playing=true;},400);
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>

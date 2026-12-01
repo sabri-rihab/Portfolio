@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rihab Sabri · Full-Stack &amp; AI Developer</title>
+<meta name="description" content="Portfolio of Rihab Sabri, a full-stack (Laravel, Vue) and AI / data developer from Morocco, currently at YouCode – UM6P.">
+<meta name="theme-color" content="#0f1424">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'%3E%3Cpath fill='%23f5c242' d='M3 0h2v2h2v2H5v2h2v2H5V6H3v2H1V6h2V4H1V2h2z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script>try{if(localStorage.getItem('portfolio.mode')==='classic')document.documentElement.classList.add('classic')}catch(e){}</script>
+</head>
+<body>
+<canvas id="night-sky" aria-hidden="true"></canvas>
+
+<header class="nav">
+  <a class="brand" href="#top">RIHAB<span>.</span>SABRI</a>
+  <nav aria-label="Sections">
+    <a href="#journey">Education</a>
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#experience">Experience</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main id="top">
+
+  <!-- ============ EDUCATION: scroll-driven pixel journey ============ -->
+  <section id="journey" class="journey" aria-labelledby="journey-title">
+    <div class="journey-sticky">
+      <div class="journey-intro">
+        <p class="eyebrow"><span class="f">PLAYER 1 · RIHAB SABRI</span><span class="c">Hello, I'm</span></p>
+        <h1 id="journey-title"><span class="f">Full-Stack &amp; AI Developer</span><span class="c">Rihab Sabri</span></h1>
+        <p class="lead"><span class="f">My education, one level at a time. Scroll to play.</span><span class="c">Full-Stack &amp; AI developer from Agadir, Morocco. I build web apps with Laravel and Vue, and data pipelines and machine-learning models with Python.</span></p>
+        <div class="hero-cta c">
+          <a class="btn gold" href="#projects">See my projects</a>
+          <a class="btn" href="#contact">Get in touch</a>
+        </div>
+      </div>
+
+      <div class="game-frame">
+        <div class="hud">
+          <div class="hud-coins"><i class="coin" aria-hidden="true"></i><span aria-hidden="true">×</span><span id="hud-coins">00</span></div>
+          <div class="hud-level"><span id="hud-lv">LV 1</span><span class="xp"><i id="hud-xp"></i></span></div>
+          <div class="hud-dips" title="Diplomas"><i></i><i></i><i></i></div>
+          <button class="skip" id="skip" type="button">SKIP &gt;&gt;</button>
+        </div>
+        <canvas id="journey-canvas" width="256" height="80" role="img"
+          aria-label="Pixel-art scene: Rihab runs from her high school in 2022 to OFPPT in 2024 to YouCode, catching a diploma at each school, then climbs stairs toward a star labelled next level."></canvas>
+        <div class="scroll-hint" id="scroll-hint" aria-hidden="true">SCROLL TO PLAY</div>
+      </div>
+
+      <h2 class="px-title c edu-title">Education</h2>
+      <ol class="edu-list">
+        <li class="edu-card" data-i="0">
+          <span class="edu-year">2022</span>
+          <h3>High School Diploma in Mathematical Sciences (Track A)</h3>
+          <p class="edu-school">Lycée Lakhsass · Lakhsass</p>
+          <p class="edu-desc">Advanced maths, physics and analytical problem-solving.</p>
+        </li>
+        <li class="edu-card" data-i="1">
+          <span class="edu-year">2022 – 2024</span>
+          <h3>Specialized Technician Diploma in Digital Development</h3>
+          <p class="edu-school">ISTA Taddart (OFPPT) · Agadir</p>
+          <p class="edu-desc">Algorithms, object-oriented programming, relational databases and web development.</p>
+        </li>
+        <li class="edu-card" data-i="2">
+          <span class="edu-year">2025 – 2027 <em class="badge">IN PROGRESS</em></span>
+          <h3>Full-Stack / AI Development</h3>
+          <p class="edu-school">YouCode – UM6P · Safi</p>
+          <p class="edu-desc">Project-based training in full-stack web, data engineering and applied AI, built in agile sprints.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <div class="dusk" aria-hidden="true"></div>
+
+  <!-- ============ ABOUT ============ -->
+  <section id="about" class="section">
+    <div class="wrap about">
+      <figure class="avatar reveal" tabindex="0">
+        <img src="assets/photo.jpg" alt="Portrait of Rihab Sabri" width="320" height="320">
+        <canvas id="avatar-px" aria-hidden="true"></canvas>
+        <figcaption class="f">HOVER TO LOAD HD</figcaption>
+      </figure>
+      <div class="about-text reveal">
+        <h2 class="px-title">About me</h2>
+        <p class="big">I'm Rihab, a full-stack developer from Agadir, Morocco. I like building web apps that are useful, and that look good too.</p>
+        <p>I started with maths, learned to build software at OFPPT, and I'm now in the Full-Stack / AI track at YouCode – UM6P. Most of my web work is in <strong>Laravel</strong> and <strong>Vue</strong>. Lately I've been adding the data side: pipelines with Airflow, models with scikit-learn and TensorFlow, and APIs with FastAPI.</p>
+        <p>On team projects I usually end up as the technical lead: I plan the sprints, split the work, review code and keep an eye on the design.</p>
+        <ul class="stats">
+          <li><b>13</b><span>projects shown here</span></li>
+          <li><b>2</b><span>internships</span></li>
+          <li><b>3</b><span>languages: Arabic, French, English</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SKILLS: inventory + mini-game ============ -->
+  <section id="skills" class="section">
+    <div class="wrap">
+      <h2 class="px-title reveal"><span class="f">Inventory</span><span class="c">Skills</span></h2>
+      <p class="section-lead reveal">The tools I've used in real projects, <span class="f">grouped like an RPG inventory.</span><span class="c">grouped by area.</span></p>
+      <div class="inventory" id="inventory"></div>
+      <p class="learning reveal"><span class="blink f">▸</span> Currently learning: <b>Deep Learning</b> and <b>NLP</b>.</p>
+
+      <div class="catch reveal f" id="catch">
+        <div class="catch-head">
+          <div>
+            <h3>Side quest: catch my stack</h3>
+            <p>Skills fall from the sky. Catch them and they light up in the inventory above. Dodge the bugs. 30 seconds.</p>
+          </div>
+          <div class="catch-score" aria-live="polite"><span id="catch-time">30</span>s · <span id="catch-count">0</span> caught</div>
+        </div>
+        <div class="catch-arena" id="catch-arena" tabindex="0" aria-label="Mini-game area. Use the arrow keys or your mouse to move.">
+          <canvas id="catcher" width="12" height="20" aria-hidden="true"></canvas>
+          <div class="catch-overlay" id="catch-overlay">
+            <button class="btn" id="catch-start" type="button">PLAY</button>
+            <p class="catch-msg" id="catch-msg">Use your mouse, your finger or the ← → keys.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ EXPERIENCE: quest log ============ -->
+  <section id="experience" class="section">
+    <div class="wrap">
+      <h2 class="px-title reveal"><span class="f">Quest log</span><span class="c">Experience</span></h2>
+      <p class="section-lead reveal">Internships, newest first.</p>
+      <ol class="quests">
+        <li class="quest reveal">
+          <div class="quest-meta">
+            <span class="quest-badge f">QUEST COMPLETE</span>
+            <span>May – Jul 2026</span>
+          </div>
+          <h3>Full-Stack Developer Intern <span>· AnticSolution, Tilila, Agadir</span></h3>
+          <ul>
+            <li>Built a multi-tenant SaaS for managing reservations, activities, catering, logistics and clients, with a secure guest portal and dashboards for each role.</li>
+            <li>Made reactive UI components and real-time events with Vue.js, Alpine.js, Tailwind CSS and Laravel Reverb.</li>
+            <li>Wrote backend services, REST APIs and the database design with Laravel, PostgreSQL, Filament and Redis, plus AWS S3, Stripe and Twilio integrations.</li>
+          </ul>
+          <p class="tags"><span>Laravel</span><span>PostgreSQL</span><span>Filament</span><span>Vue.js</span><span>Alpine.js</span><span>Tailwind</span><span>Reverb</span><span>Redis</span><span>AWS S3</span><span>Stripe</span><span>Twilio</span></p>
+        </li>
+        <li class="quest reveal">
+          <div class="quest-meta">
+            <span class="quest-badge f">QUEST COMPLETE</span>
+            <span>Apr – May 2024</span>
+          </div>
+          <h3>Software Documentation Intern <span>· Vala Bleu, Al Massira, Agadir</span></h3>
+          <ul>
+            <li>Wrote user guides and technical documentation for two software products.</li>
+            <li>Documented the interfaces, features, buttons and complete user workflows.</li>
+          </ul>
+          <p class="tags"><span>Technical writing</span><span>UX workflows</span></p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============ PROJECTS: level select ============ -->
+  <section id="projects" class="section">
+    <div class="wrap">
+      <h2 class="px-title reveal"><span class="f">Level select</span><span class="c">Projects</span></h2>
+      <p class="section-lead reveal">Projects I designed and built.<span class="f"> Pick a world.</span></p>
+      <div class="tabs reveal" role="tablist" aria-label="Filter projects">
+        <button role="tab" aria-selected="true" data-filter="all"><span class="f">ALL</span><span class="c">All</span></button>
+        <button role="tab" aria-selected="false" data-filter="fs"><span class="f">WORLD 1 · FULL-STACK</span><span class="c">Full-Stack</span></button>
+        <button role="tab" aria-selected="false" data-filter="ai"><span class="f">WORLD 2 · AI &amp; DATA</span><span class="c">AI &amp; Data</span></button>
+      </div>
+      <div class="projects" id="project-grid"></div>
+      <p class="more reveal">More on <a href="https://github.com/sabri-rihab" target="_blank" rel="noopener">github.com/sabri-rihab</a></p>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT: save point ============ -->
+  <section id="contact" class="section contact">
+    <div class="wrap">
+      <div class="save reveal">
+        <canvas id="campfire" class="f" width="96" height="36" aria-hidden="true"></canvas>
+        <p class="eyebrow"><span class="f">SAVE POINT</span><span class="c">Contact</span></p>
+        <h2><span class="f">Continue the journey together?</span><span class="c">Let's work together</span></h2>
+        <p>I'm open to internships, junior roles and interesting projects in full-stack or AI. Say hi.</p>
+        <div class="contact-links">
+          <button class="btn gold" id="copy-email" type="button" data-email="rihabsabri21@gmail.com"><span class="f">EMAIL ME</span><span class="c">Copy my email</span></button>
+          <a class="btn" href="https://www.linkedin.com/in/sabri-rihab/" target="_blank" rel="noopener"><span class="f">LINKEDIN</span><span class="c">LinkedIn</span></a>
+          <a class="btn" href="https://github.com/sabri-rihab" target="_blank" rel="noopener"><span class="f">GITHUB</span><span class="c">GitHub</span></a>
+        </div>
+        <p class="copied" id="copied" aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <p><span class="f">THANKS FOR PLAYING · </span>© <span id="year">2026</span> Rihab Sabri</p>
+  <p class="small"><span class="f">Hand-made with HTML, CSS and canvas. No templates were harmed.</span><span class="c">Designed and built by hand.</span></p>
+</footer>
+
+<!-- Mode switch (corner) -->
+<button class="mode-toggle" id="mode-toggle" type="button"><span class="f">CLASSIC VIEW</span><span class="c">✦ Fun mode</span></button>
+
+<!-- Mode chooser popup, shown on the first visit -->
+<div class="mode-pop" id="mode-pop" role="dialog" aria-modal="true" aria-labelledby="mode-title" hidden>
+  <div class="mode-pixels" aria-hidden="true"></div>
+  <div class="mode-card">
+    <canvas id="mode-sprite" width="12" height="20" aria-hidden="true"></canvas>
+    <p class="mode-eyebrow">CHOOSE YOUR MODE</p>
+    <h2 id="mode-title">How would you like to see my portfolio?</h2>
+    <div class="mode-options">
+      <button class="mode-opt fun" type="button" data-mode="fun">
+        <b>FUN</b>
+        <span>Pixel art, a scroll-driven story of my education and a small mini-game.</span>
+      </button>
+      <button class="mode-opt plain" type="button" data-mode="classic">
+        <b>Classic</b>
+        <span>Clean and simple. Everything at a glance, no game.</span>
+      </button>
+    </div>
+    <p class="mode-note">You can switch anytime with the button in the corner.</p>
+  </div>
+</div>
+
+<script src="js/journey.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
